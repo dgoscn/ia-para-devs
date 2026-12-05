@@ -113,6 +113,7 @@ function nav(active) {
         ${link("#/", "Home", "home")}
         ${link("#/conteudo", "Conteúdo", "conteudo")}
         ${link("#/matricula", "Investimento", "matricula")}
+        ${link("#/portal", "Área do aluno", "aluno")}
       </nav>
       <a href="#/matricula" class="btn btn-primary nav-cta">Inscreva-se</a>
     </div>
@@ -389,17 +390,161 @@ function matriculaView() {
 }
 
 /* ----------------------------------------------------------------
+   STUDENT AREA (demo)
+   Fake login plus the curriculum grid behind it. The login is a
+   front-end demo only: credentials are checked in the browser and
+   nothing is sent or stored on a server.
+---------------------------------------------------------------- */
+const DEMO_USER = "aluno@fiap.com.br";
+const DEMO_PASS = "fiap2026";
+const AUTH_KEY = "fiap_demo_auth";
+
+const STUDENT = {
+  nome: "Diego Amaral",
+  rm: "RM358921",
+  curso: "PosTech IA para Devs",
+  periodo: "Dezembro de 2026",
+};
+
+const GRADE = {
+  "1": {
+    label: "1º Semestre",
+    disc: [
+      { fase: "Fase 1", nome: "Fundamentos de IA, ML e MLOps", ch: "72h", status: "Concluída", nota: "9.2" },
+      { fase: "Fase 2", nome: "IA Generativa, LLMs e Aplicações", ch: "72h", status: "Concluída", nota: "8.8" },
+      { fase: "Fase 3", nome: "Prompt Engineering, RAG, Agentes e Workflows", ch: "72h", status: "Concluída", nota: "9.5" },
+    ],
+  },
+  "2": {
+    label: "2º Semestre",
+    disc: [
+      { fase: "Fase 4", nome: "Integração e Qualidade de Sistemas de IA", ch: "72h", status: "Em andamento", nota: "-" },
+      { fase: "Fase 5", nome: "IA em Produção: LLMOps, Governança e Segurança", ch: "72h", status: "A cursar", nota: "-" },
+    ],
+  },
+};
+
+function isAuth() {
+  try { return sessionStorage.getItem(AUTH_KEY) === "1"; }
+  catch (e) { return window.__auth === true; }
+}
+function setAuth(v) {
+  try { v ? sessionStorage.setItem(AUTH_KEY, "1") : sessionStorage.removeItem(AUTH_KEY); }
+  catch (e) { window.__auth = v; }
+}
+function statusClass(s) {
+  if (s.indexOf("Conclu") === 0) return "ok";
+  if (s.indexOf("Em") === 0) return "now";
+  return "todo";
+}
+
+function loginView() {
+  const body = `
+  <section class="login-wrap">
+    <div class="login-card">
+      <div class="brand" style="justify-content:center;margin-bottom:14px"><span class="mark">FIAP</span> <span>PosTech</span></div>
+      <h2 style="text-align:center">Portal do Aluno</h2>
+      <p style="text-align:center;color:var(--muted);font-size:.92rem;margin:6px 0 24px">Acesse sua grade e seu progresso no curso</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-user">E-mail</label>
+          <input id="login-user" type="email" placeholder="aluno@fiap.com.br" required />
+        </div>
+        <div class="field">
+          <label for="login-pass">Senha</label>
+          <input id="login-pass" type="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%">Entrar</button>
+        <div class="form-err" id="login-err">E-mail ou senha incorretos.</div>
+      </form>
+      <div class="login-hint">
+        Acesso de demonstração<br />
+        E-mail <b>aluno@fiap.com.br</b> &nbsp;·&nbsp; Senha <b>fiap2026</b>
+      </div>
+    </div>
+  </section>`;
+  return ribbon() + nav("aluno") + `<main>${body}</main>` + footer();
+}
+
+function portalView() {
+  const tabs = ["1", "2"].map(k => {
+    const active = k === "2" ? "active" : "";
+    return `<button class="sem-tab ${active}" data-sem="${k}">${GRADE[k].label}</button>`;
+  }).join("");
+
+  const panels = ["1", "2"].map(k => {
+    const g = GRADE[k];
+    const show = k === "2" ? "" : "display:none";
+    const rows = g.disc.map(d => `
+      <div class="grade-row">
+        <div class="gr-fase">${d.fase}</div>
+        <div class="gr-nome">${d.nome}</div>
+        <div class="gr-ch">${d.ch}</div>
+        <div class="gr-status"><span class="badge badge-${statusClass(d.status)}">${d.status}</span></div>
+        <div class="gr-nota">${d.nota}</div>
+      </div>`).join("");
+    return `<div data-sempanel="${k}" style="${show}">
+      <div class="grade-head">
+        <div>Fase</div><div>Disciplina</div><div>Carga</div><div>Situação</div><div>Nota</div>
+      </div>
+      ${rows}
+    </div>`;
+  }).join("");
+
+  return ribbon() + `
+  <header class="portal-top">
+    <div class="container">
+      <div class="brand"><span class="mark">FIAP</span> <span>Portal do Aluno</span></div>
+      <div class="portal-user">
+        <span>${STUDENT.nome} · ${STUDENT.rm}</span>
+        <a href="#" id="logout" class="btn btn-ghost">Sair</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section>
+      <div class="container">
+        <div class="portal-hello">Olá, ${STUDENT.nome.split(" ")[0]}</div>
+        <div class="portal-sub">${STUDENT.curso} &nbsp;·&nbsp; ${STUDENT.periodo}</div>
+
+        <div class="progress-card">
+          <div>
+            <div class="pc-label">Progresso do curso</div>
+            <div class="pc-sub">3 de 5 fases concluídas</div>
+          </div>
+          <div class="pc-bar"><span style="width:60%"></span></div>
+          <div class="pc-pct">60%</div>
+        </div>
+
+        <h2 style="font-family:Poppins,sans-serif;font-weight:700;font-size:1.4rem;margin-bottom:4px">Grade curricular</h2>
+        <p class="portal-sub">Você está no 2º semestre. A Fase 4 está em andamento.</p>
+
+        <div class="sem-tabs">${tabs}</div>
+        ${panels}
+      </div>
+    </section>
+  </main>` + footer();
+}
+
+/* ----------------------------------------------------------------
    ROUTER
    Maps the URL hash to a view. Defaults to Home for unknown hashes.
+   #/portal is guarded: without the demo login it redirects to #/login.
 ---------------------------------------------------------------- */
 const ROUTES = {
   "#/": homeView,
   "#/conteudo": conteudoView,
   "#/matricula": matriculaView,
+  "#/login": loginView,
+  "#/portal": portalView,
 };
 
 function render() {
-  const hash = location.hash || "#/";
+  let hash = location.hash || "#/";
+  // Route guard: the portal needs the demo login, and a logged-in
+  // user visiting the login screen is sent straight to the portal.
+  if (hash === "#/portal" && !isAuth()) { location.hash = "#/login"; return; }
+  if (hash === "#/login" && isAuth()) { location.hash = "#/portal"; return; }
   const view = ROUTES[hash] || homeView;
   document.getElementById("app").innerHTML = view();
   window.scrollTo(0, 0);
@@ -428,6 +573,47 @@ function attachHandlers() {
       e.preventDefault();
       document.getElementById("enroll-ok").classList.add("show");
       form.querySelector("button[type=submit]").textContent = "Inscrição enviada ✓";
+    });
+  }
+
+  // Login: demo credentials checked in the browser
+  const loginForm = document.getElementById("login-form");
+  if (loginForm) {
+    loginForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const u = document.getElementById("login-user").value.trim().toLowerCase();
+      const p = document.getElementById("login-pass").value;
+      if (u === DEMO_USER && p === DEMO_PASS) {
+        setAuth(true);
+        location.hash = "#/portal";
+      } else {
+        document.getElementById("login-err").classList.add("show");
+      }
+    });
+  }
+
+  // Logout
+  const out = document.getElementById("logout");
+  if (out) {
+    out.addEventListener("click", e => {
+      e.preventDefault();
+      setAuth(false);
+      location.hash = "#/";
+    });
+  }
+
+  // Semester tabs in the portal grid
+  const semTabs = document.querySelectorAll(".sem-tab");
+  if (semTabs.length) {
+    semTabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        semTabs.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const sem = btn.getAttribute("data-sem");
+        document.querySelectorAll("[data-sempanel]").forEach(p => {
+          p.style.display = p.getAttribute("data-sempanel") === sem ? "" : "none";
+        });
+      });
     });
   }
 }

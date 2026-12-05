@@ -18,13 +18,26 @@ portal-aluno/
 
 ## Routes
 
-| Hash          | Page                                  |
-|---------------|---------------------------------------|
-| `#/`          | Home with hero, audience and benefits |
-| `#/conteudo`  | 5 course phases and the tech stack    |
-| `#/matricula` | Pricing, enrollment form and FAQ      |
+| Hash          | Page                                       |
+|---------------|--------------------------------------------|
+| `#/`          | Home with hero, audience and benefits      |
+| `#/conteudo`  | 5 course phases and the tech stack         |
+| `#/matricula` | Pricing, enrollment form and FAQ           |
+| `#/login`     | Student login, demo credentials            |
+| `#/portal`    | Student area with the curriculum grid      |
 
-The router lives at the bottom of `js/app.js`. It reads `location.hash`, picks the matching view and re-renders the page. A hash router is used on purpose, because it never hits the GitHub Pages 404 on refresh the way a path-based router would.
+The router lives in `js/app.js`. It reads `location.hash`, picks the matching view and re-renders the page. A hash router is used on purpose, because it never hits the GitHub Pages 404 on refresh the way a path-based router would.
+
+The `#/portal` route is guarded. Without the demo login it redirects to `#/login`.
+
+## Student login
+
+The login is a front-end demo. Credentials are checked in the browser and nothing is sent or stored on a server.
+
+- E-mail: `aluno@fiap.com.br`
+- Senha: `fiap2026`
+
+After login you reach the student area with the curriculum grid split into first and second semester. The second semester is shown by default, since it is the current period. To change the credentials or the grid data, edit the `STUDENT AREA` section near the middle of `js/app.js`.
 
 ## Run locally
 
