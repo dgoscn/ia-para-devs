@@ -113,9 +113,11 @@ function nav(active) {
         ${link("#/", "Home", "home")}
         ${link("#/conteudo", "Conteúdo", "conteudo")}
         ${link("#/matricula", "Investimento", "matricula")}
-        ${link("#/portal", "Área do aluno", "aluno")}
       </nav>
-      <a href="#/matricula" class="btn btn-primary nav-cta">Inscreva-se</a>
+      <div class="nav-actions">
+        <a href="#/portal" class="btn btn-ghost nav-login ${active === "aluno" ? "active" : ""}">Entrar</a>
+        <a href="#/matricula" class="btn btn-primary nav-cta">Inscreva-se</a>
+      </div>
     </div>
   </header>`;
 }
