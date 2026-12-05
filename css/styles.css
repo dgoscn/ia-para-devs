@@ -209,8 +209,7 @@ section { padding: 72px 0; }
 .footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
 .footer .links a { color: var(--muted); font-size: 0.9rem; }
 .footer .links a:hover { color: var(--pink); }
-.disclaimer { margin-top: 22px; background: var(--card); border: 1px dashed var(--border); border-radius: var(--radius-sm); padding: 16px 18px; color: var(--muted-2); font-size: 0.82rem; }
-.disclaimer b { color: var(--muted); }
+.foot-credit { margin-top: 20px; color: var(--muted-2); font-size: 0.85rem; }
 
 /* ---------- Academic ribbon ---------- */
 .ribbon { background: var(--card-2); border-bottom: 1px solid var(--border); text-align: center; font-size: 0.78rem; color: var(--muted); padding: 7px 16px; letter-spacing: 0.3px; }

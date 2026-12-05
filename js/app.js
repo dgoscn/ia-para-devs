@@ -99,7 +99,7 @@ const FAQ = [
    SHARED COMPONENTS
 ---------------------------------------------------------------- */
 function ribbon() {
-  return `<div class="ribbon">Projeto acadêmico de front-end · <b>simulação</b> da landing do curso para estudo, sem vínculo oficial</div>`;
+  return "";
 }
 
 function nav(active) {
@@ -135,11 +135,7 @@ function footer() {
           <a href="#/matricula">Inscreva-se</a>
         </div>
       </div>
-      <div class="disclaimer">
-        <b>Aviso.</b> Esta página é uma recriação acadêmica feita por um estudante para fins de estudo de desenvolvimento front-end.
-        Não é o site oficial, não possui vínculo com a instituição e nenhum dado digitado aqui é enviado, cobrado ou armazenado.
-        O curso oficial está em postech.fiap.com.br.
-      </div>
+      <div class="foot-credit">Desenvolvido por Diego Amaral · 2026</div>
     </div>
   </footer>`;
 }
