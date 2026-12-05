@@ -395,7 +395,7 @@ function matriculaView() {
    front-end demo only: credentials are checked in the browser and
    nothing is sent or stored on a server.
 ---------------------------------------------------------------- */
-const DEMO_USER = "aluno@fiap.com.br";
+const DEMO_USER = "diego.amaral@fiap.com.br";
 const DEMO_PASS = "fiap2026";
 const AUTH_KEY = "fiap_demo_auth";
 
@@ -448,7 +448,7 @@ function loginView() {
       <form id="login-form">
         <div class="field">
           <label for="login-user">E-mail</label>
-          <input id="login-user" type="email" placeholder="aluno@fiap.com.br" required />
+          <input id="login-user" type="email" placeholder="diego.amaral@fiap.com.br" required />
         </div>
         <div class="field">
           <label for="login-pass">Senha</label>
@@ -459,7 +459,7 @@ function loginView() {
       </form>
       <div class="login-hint">
         Acesso de demonstração<br />
-        E-mail <b>aluno@fiap.com.br</b> &nbsp;·&nbsp; Senha <b>fiap2026</b>
+        E-mail <b>diego.amaral@fiap.com.br</b> &nbsp;·&nbsp; Senha <b>fiap2026</b>
       </div>
     </div>
   </section>`;
